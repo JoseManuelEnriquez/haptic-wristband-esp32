@@ -116,7 +116,7 @@ extern "C" void app_main(void)
     gpio_init();
     HapticController* haptic_controller = HapticController::get_instance(PIN_PWM);
     haptic_controller->init();
-    pm_init();
+    // pm_init();
     uint8_t* has_read;
 
     while(1){

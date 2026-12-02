@@ -252,11 +252,11 @@ void HapticController::emitir_vibracion(int value){
     {
         case SLOW:
             config.tiempo_off_ms = SLOW_PULSE;
-            xTaskCreate(vHapticTask, "Haptic_Task", 2048, &config, 5, &xHapticTaskHandle);
+            xTaskCreate(vHapticTask, "Haptic_Task", 4096, &config, 5, &xHapticTaskHandle);
             break;
         case FAST:
             config.tiempo_off_ms = FAST_PULSE;
-            xTaskCreate(vHapticTask, "Haptic_Task", 2048, &config, 5, &xHapticTaskHandle);
+            xTaskCreate(vHapticTask, "Haptic_Task", 4096, &config, 5, &xHapticTaskHandle);
         default:
             break;
     }
@@ -274,7 +274,7 @@ void vHapticTask(void* pvHapticTask){
         vTaskDelay(config_task->tiempo_on_ms);
         haptic_controller->pwm_controller->stop_pwm();
         vTaskDelay(config_task->tiempo_off_ms);
-        ESP_LOGI("Timer", "get_time: %f", timer_controller.get_time_seconds());
+        // ESP_LOGI("Timer", "get_time: %f", timer_controller.get_time_seconds());
         timer_controller.stop();
         if(timer_controller.get_time_seconds() > 5){
             break;
