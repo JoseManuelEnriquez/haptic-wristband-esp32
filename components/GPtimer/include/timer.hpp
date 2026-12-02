@@ -10,6 +10,7 @@ class TimerController{
         void stop();
         double get_time_seconds();
         void set_count(int value);
+        ~TimerController();
     private:
         gptimer_handle_t timer;
 };

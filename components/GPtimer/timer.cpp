@@ -8,8 +8,6 @@ TimerController::TimerController(): timer(NULL){
     };
     // Create a timer instance
     ESP_ERROR_CHECK(gptimer_new_timer(&timer_config, &timer));
-    // Enable the timer
-    ESP_ERROR_CHECK(gptimer_enable(timer));
 }
 
 void TimerController::start(){
@@ -37,4 +35,9 @@ double TimerController::get_time_seconds(){
 
 void TimerController::set_count(int value){
     gptimer_set_raw_count(timer, value);
+}
+
+TimerController::~TimerController(){
+    stop();
+    ESP_ERROR_CHECK(gptimer_del_timer(timer));
 }
